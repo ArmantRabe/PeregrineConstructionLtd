@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Peregrine Construction</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="projects-page">
+
+<header>
+    <div class="container nav-container">
+        <img src="assets/Logo.jpg" alt="Peregrine Logo" class="logo">
+        <div class="nav-text">
+            Peregrine Construction Ltd<br>
+            <span>Here to serve</span>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container page-hero-content">
+            <p class="section-eyebrow">Project portfolio</p>
+            <h1>Recent builds and featured work.</h1>
+            <p class="lead">
+                A snapshot of commercial, industrial and residential projects delivered with the same focus on safety,
+                quality and detail.
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container gallery-grid">
+            <article class="project-card" data-project="kitwe">
+                <div class="project-thumb project-thumb-1"></div>
+                <div class="project-card-body">
+                    <h3>Kitwe Project</h3>
+                    <p>New-build and refurbishment works delivered in the Kitwe region.</p>
+                </div>
+            </article>
+
+            <article class="project-card" data-project="lusaka-apartments">
+                <div class="project-thumb project-thumb-2"></div>
+                <div class="project-card-body">
+                    <h3>Lusaka Apartments</h3>
+                    <p>Multi-unit residential apartments with shared amenities and secure parking.</p>
+                </div>
+            </article>
+
+            <article class="project-card" data-project="choma-roofing">
+                <div class="project-thumb project-thumb-3"></div>
+                <div class="project-card-body">
+                    <h3>Choma Roofing</h3>
+                    <p>Roofing works and structural upgrades for facilities in Choma.</p>
+                </div>
+            </article>
+
+            <article class="project-card" data-project="container-conversion">
+                <div class="project-thumb project-thumb-4"></div>
+                <div class="project-card-body">
+                    <h3>Container Conversion Metal Works</h3>
+                    <p>Conversion of containers into functional spaces with bespoke metal fabrication.</p>
+                </div>
+            </article>
+
+            <article class="project-card" data-project="kala-barracks">
+                <div class="project-thumb project-thumb-5"></div>
+                <div class="project-card-body">
+                    <h3>Kala Military Varracks</h3>
+                    <p>Accommodation and support buildings at Kala military barracks.</p>
+                </div>
+            </article>
+
+            <article class="project-card" data-project="metal-restoration">
+                <div class="project-thumb project-thumb-6"></div>
+                <div class="project-card-body">
+                    <h3>Metal Works Restoration And Fabrication</h3>
+                    <p>Restoration and new fabrication of structural and architectural metalwork.</p>
+                </div>
+            </article>
+
+            <article class="project-card" data-project="kudu-water">
+                <div class="project-thumb project-thumb-7"></div>
+                <div class="project-card-body">
+                    <h3>Kudu Water Project</h3>
+                    <p>Water infrastructure works and reservoir construction for the Kudu project.</p>
+                </div>
+            </article>
+
+            <article class="project-card" data-project="national-housing">
+                <div class="project-thumb project-thumb-8"></div>
+                <div class="project-card-body">
+                    <h3>National Housing</h3>
+                    <p>Delivery of housing units as part of a national residential programme.</p>
+                </div>
+            </article>
+
+            <article class="project-card" data-project="aquasavana">
+                <div class="project-thumb project-thumb-9"></div>
+                <div class="project-card-body">
+                    <h3>Aquasavana Water Bottle Factory</h3>
+                    <p>Construction and fit-out of a bottled water production facility.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<div class="edge-panel">
+    <div class="edge-panel-inner">
+        <div class="edge-panel-label">Quick links</div>
+        <div class="edge-panel-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2025 Peregrine Construction Ltd. | All Rights Reserved
+</footer>
+
+<div class="project-modal" id="projectModal" aria-hidden="true">
+    <div class="project-modal-inner">
+        <div class="project-modal-header">
+            <h2 id="projectModalTitle"></h2>
+            <button class="project-modal-close" type="button" aria-label="Close gallery" id="projectModalClose">×</button>
+        </div>
+        <div class="project-modal-body">
+            <div class="project-modal-main">
+                <img id="projectModalImage" src="" alt="">
+                <video id="projectModalVideo" controls style="display:none; width:100%; max-height:520px;"></video>
+            </div>
+            <div class="project-modal-thumbs" id="projectModalThumbs"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var projects = {
+            kitwe: {
+                title: 'Kitwe Project',
+                media: [
+                    'assets/kitwe-project/Head.jpeg',
+                    'assets/kitwe-project/1.jpeg', 'assets/kitwe-project/2.jpeg', 'assets/kitwe-project/3.jpeg',
+                    'assets/kitwe-project/4.jpeg', 'assets/kitwe-project/5.jpeg', 'assets/kitwe-project/6.jpeg',
+                    'assets/kitwe-project/7.jpeg', 'assets/kitwe-project/8.jpeg', 'assets/kitwe-project/9.jpeg',
+                    'assets/kitwe-project/10.jpeg', 'assets/kitwe-project/11.jpeg', 'assets/kitwe-project/12.jpeg',
+                    'assets/kitwe-project/13.jpeg', 'assets/kitwe-project/14.jpeg', 'assets/kitwe-project/15.jpeg',
+                    'assets/kitwe-project/16.jpeg', 'assets/kitwe-project/17.jpeg', 'assets/kitwe-project/18.jpeg',
+                    'assets/kitwe-project/19.jpeg', 'assets/kitwe-project/20.jpeg', 'assets/kitwe-project/21.jpeg',
+                    'assets/kitwe-project/22.jpeg', 'assets/kitwe-project/23.jpeg', 'assets/kitwe-project/24.jpeg',
+                    'assets/kitwe-project/25.jpeg', 'assets/kitwe-project/26.jpeg', 'assets/kitwe-project/27.jpeg',
+                    'assets/kitwe-project/28.jpeg', 'assets/kitwe-project/29.jpeg', 'assets/kitwe-project/30.jpeg',
+                    'assets/kitwe-project/31.jpeg', 'assets/kitwe-project/32.jpeg', 'assets/kitwe-project/33.jpeg',
+                    'assets/kitwe-project/35.jpeg', 'assets/kitwe-project/36.jpeg', 'assets/kitwe-project/37.jpeg',
+                    'assets/kitwe-project/38.jpeg', 'assets/kitwe-project/39.jpeg', 'assets/kitwe-project/40.jpeg',
+                    'assets/kitwe-project/41.jpeg', 'assets/kitwe-project/42.jpeg'
+                ]
+            },
+            'lusaka-apartments': {
+                title: 'Lusaka Apartments',
+                media: [
+                    'assets/lusaka-apartments/Head.jpeg',
+                    'assets/lusaka-apartments/1.jpeg', 'assets/lusaka-apartments/2.jpeg',
+                    'assets/lusaka-apartments/3.jpeg', 'assets/lusaka-apartments/5.jpeg'
+                ]
+            },
+            'choma-roofing': {
+                title: 'Choma Roofing',
+                media: [
+                    'assets/choma-roofing/Head.jpeg',
+                    'assets/choma-roofing/1.jpeg', 'assets/choma-roofing/2.jpeg', 'assets/choma-roofing/3.jpeg'
+                ]
+            },
+            'container-conversion': {
+                title: 'Container Conversion Metal Works',
+                media: [
+                    'assets/container-conversion/Head.jpeg',
+                    'assets/container-conversion/1.jpeg', 'assets/container-conversion/2.jpeg',
+                    'assets/container-conversion/3.jpeg', 'assets/container-conversion/4.jpeg',
+                    'assets/container-conversion/5.jpeg', 'assets/container-conversion/6.jpeg',
+                    'assets/container-conversion/7.jpeg', 'assets/container-conversion/8.jpeg',
+                    'assets/container-conversion/10.jpeg', 'assets/container-conversion/11.jpeg'
+                ]
+            },
+            'kala-barracks': {
+                title: 'Kala Military Varracks',
+                media: [
+                    'assets/kala-barracks/Head.jpg',
+                    'assets/kala-barracks/Video.mp4'
+                ]
+            },
+            'metal-restoration': {
+                title: 'Metal Works Restoration And Fabrication',
+                media: [
+                    'assets/metal-restoration/Head.jpeg',
+                    'assets/metal-restoration/1.jpeg', 'assets/metal-restoration/3.jpeg',
+                    'assets/metal-restoration/4.jpeg', 'assets/metal-restoration/6.jpeg',
+                    'assets/metal-restoration/7.jpeg'
+                ]
+            },
+            'kudu-water': {
+                title: 'Kudu Water Project',
+                media: [
+                    'assets/kudu-water/Head.jpeg',
+                    'assets/kudu-water/1.jpeg', 'assets/kudu-water/2.jpeg', 'assets/kudu-water/3.jpeg',
+                    'assets/kudu-water/4.jpeg', 'assets/kudu-water/5.jpeg', 'assets/kudu-water/6.jpeg',
+                    'assets/kudu-water/7.jpeg', 'assets/kudu-water/8.jpeg', 'assets/kudu-water/9.jpeg',
+                    'assets/kudu-water/10.jpeg', 'assets/kudu-water/11.jpeg'
+                ]
+            },
+            'national-housing': {
+                title: 'National Housing',
+                media: [
+                    'assets/national-housing/Head.jpeg',
+                    'assets/national-housing/1.jpeg', 'assets/national-housing/2.jpeg',
+                    'assets/national-housing/3.jpeg', 'assets/national-housing/4.jpeg',
+                    'assets/national-housing/5.jpeg', 'assets/national-housing/6.jpeg',
+                    'assets/national-housing/7.jpeg', 'assets/national-housing/8.jpeg',
+                    'assets/national-housing/9.jpeg', 'assets/national-housing/10.jpeg',
+                    'assets/national-housing/11.jpeg', 'assets/national-housing/12.jpeg',
+                    'assets/national-housing/13.jpeg', 'assets/national-housing/14.jpeg'
+                ]
+            },
+            aquasavana: {
+                title: 'Aquasavana Water Bottle Factory',
+                media: [
+                    'assets/aquasavana-factory/Head.jpeg',
+                    'assets/aquasavana-factory/1.jpeg', 'assets/aquasavana-factory/2.jpeg',
+                    'assets/aquasavana-factory/3.jpeg', 'assets/aquasavana-factory/4.jpeg',
+                    'assets/aquasavana-factory/5.jpeg', 'assets/aquasavana-factory/6.jpeg',
+                    'assets/aquasavana-factory/7.jpeg', 'assets/aquasavana-factory/8.jpeg'
+                ]
+            }
+        };
+
+        var modal = document.getElementById('projectModal');
+        var modalTitle = document.getElementById('projectModalTitle');
+        var modalImage = document.getElementById('projectModalImage');
+        var modalVideo = document.getElementById('projectModalVideo');
+        var modalThumbs = document.getElementById('projectModalThumbs');
+        var modalClose = document.getElementById('projectModalClose');
+
+        function isVideo(src) {
+            return /\.(mp4|webm|mov)(\?|$)/i.test(src);
+        }
+
+        function showMedia(src) {
+            if (isVideo(src)) {
+                modalImage.style.display = 'none';
+                modalVideo.style.display = 'block';
+                modalVideo.src = src;
+                modalVideo.play();
+            } else {
+                modalVideo.pause();
+                modalVideo.src = '';
+                modalVideo.style.display = 'none';
+                modalImage.style.display = 'block';
+                modalImage.src = src;
+            }
+        }
+
+        function openProject(key) {
+            var data = projects[key];
+            if (!data || !data.media || !data.media.length) return;
+
+            modalTitle.textContent = data.title;
+            showMedia(data.media[0]);
+
+            modalThumbs.innerHTML = '';
+            data.media.forEach(function (src, index) {
+                var thumb = document.createElement(isVideo(src) ? 'div' : 'img');
+                thumb.className = 'project-modal-thumb';
+                if (isVideo(src)) {
+                    thumb.classList.add('video-thumb');
+                    thumb.innerHTML = '&#9654;';
+                    thumb.title = 'Video';
+                } else {
+                    thumb.src = src;
+                    thumb.alt = data.title + ' image ' + (index + 1);
+                }
+                if (index === 0) thumb.classList.add('active');
+                thumb.addEventListener('click', function () {
+                    Array.prototype.forEach.call(modalThumbs.children, function (t) {
+                        t.classList.remove('active');
+                    });
+                    thumb.classList.add('active');
+                    showMedia(src);
+                });
+                modalThumbs.appendChild(thumb);
+            });
+
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeModal() {
+            modalVideo.pause();
+            modalVideo.src = '';
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        document.querySelectorAll('.project-card').forEach(function (card) {
+            card.addEventListener('click', function () {
+                var key = card.getAttribute('data-project');
+                openProject(key);
+            });
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('open')) {
+                closeModal();
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>
+

@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="services-page">
+    <div class="custom-cursor"></div>
 
 <header>
     <div class="container nav-container">
@@ -78,7 +79,7 @@
         <div class="edge-panel-label">Quick links</div>
         <div class="edge-panel-links">
             <a href="index.html">Home</a>
-            <a href="services.html">Services</a>
+            <a href="services.html" class="active">Services</a>
             <a href="about.html">About</a>
             <a href="projects.html">Projects</a>
             <a href="contact.html">Contact</a>
@@ -90,5 +91,23 @@
     © 2025 Peregrine Construction Ltd. | All Rights Reserved
 </footer>
 
+<script>
+(function(){
+    var cursor = document.createElement('div');
+    cursor.className = 'custom-cursor';
+    document.body.appendChild(cursor);
+
+    document.addEventListener('mousemove', function(e){
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+    });
+
+    var hoverTargets = 'a, button, .btn, .card, .project-card, .edge-panel-links a';
+    document.querySelectorAll(hoverTargets).forEach(function(el){
+        el.addEventListener('mouseenter', function(){ cursor.classList.add('cursor-hover'); });
+        el.addEventListener('mouseleave', function(){ cursor.classList.remove('cursor-hover'); });
+    });
+})();
+</script>
 </body>
 </html>

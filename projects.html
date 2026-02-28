@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="projects-page">
+    <div class="custom-cursor"></div>
 
 <header>
     <div class="container nav-container">
@@ -114,7 +115,7 @@
             <a href="index.html">Home</a>
             <a href="services.html">Services</a>
             <a href="about.html">About</a>
-            <a href="projects.html">Projects</a>
+            <a href="projects.html" class="active">Projects</a>
             <a href="contact.html">Contact</a>
         </div>
     </div>
@@ -329,6 +330,24 @@
     })();
 </script>
 
+<script>
+(function(){
+    var cursor = document.createElement('div');
+    cursor.className = 'custom-cursor';
+    document.body.appendChild(cursor);
+
+    document.addEventListener('mousemove', function(e){
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+    });
+
+    var hoverTargets = 'a, button, .btn, .card, .project-card, .edge-panel-links a';
+    document.querySelectorAll(hoverTargets).forEach(function(el){
+        el.addEventListener('mouseenter', function(){ cursor.classList.add('cursor-hover'); });
+        el.addEventListener('mouseleave', function(){ cursor.classList.remove('cursor-hover'); });
+    });
+})();
+</script>
 </body>
 </html>
 

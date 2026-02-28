@@ -17,11 +17,33 @@ html {
     scroll-behavior: smooth;
 }
 
+/* custom cursor, follows mouse and expands over interactives */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.15s ease, background 0.15s ease;
+    z-index: 2000;
+    mix-blend-mode: difference;
+}
+
+.cursor-hover {
+    transform: translate(-50%, -50%) scale(2.2);
+    background: rgba(199,91,38,0.2);
+}
+
 body {
     line-height: 1.6;
     color: var(--dark);
     background: var(--light);
     position: relative;
+    cursor: none; /* hide native pointer, use custom cursor */
 }
 
 body::before,
@@ -196,8 +218,21 @@ nav a:hover::after {
 .page-hero-content {
     position: relative;
     max-width: 720px;
+    /* keep fade-up on container to preserve existing animation if desired */
     animation: fadeUp 0.9s ease forwards;
 }
+/* slide-in sequence for every page's hero text, left-to-right word order */
+.page-hero-content > .section-eyebrow,
+.page-hero-content > h1,
+.page-hero-content > .lead,
+.page-hero-content > .btn {
+    opacity: 0;
+    animation: fadeInLeftCustom 0.8s ease forwards;
+}
+.page-hero-content > .section-eyebrow { animation-delay: 0.2s; }
+.page-hero-content > h1              { animation-delay: 0.4s; }
+.page-hero-content > .lead           { animation-delay: 0.6s; }
+.page-hero-content > .btn            { animation-delay: 0.8s; }
 
 .page-hero h1 {
     font-size: 2.4rem;
@@ -501,6 +536,13 @@ nav a:hover::after {
     transform: translateX(2px);
 }
 
+/* highlight current page link with fade-in */
+.edge-panel-links a.active {
+    color: var(--primary);
+    font-weight: 600;
+    animation: fadeIn 0.8s ease forwards;
+}
+
 /* Project gallery */
 .gallery-grid {
     display: grid;
@@ -578,6 +620,11 @@ nav a:hover::after {
 
 .project-card-body p {
     font-size: 0.92rem;
+}
+
+/* ensure pointer cursor on interactive elements even when native cursor hidden */
+a, button, .btn, .card, .project-card, .edge-panel-links a {
+    cursor: pointer;
 }
 
 /* Lightbox / gallery modal */
@@ -773,6 +820,33 @@ footer {
 
 /* Animations */
 
+/* simple fade-up sequence helper used on the home hero and value cards */
+.fade-seq {
+    opacity: 0;
+    transform: translateY(25px);
+    animation: fadeUp 0.8s ease forwards;
+}
+/* sequential delays - extend as needed */
+.fade-seq-1 { animation-delay: 0.2s; }
+
+/* fade-in-left custom animation used across pages */
+@keyframes fadeInLeftCustom {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+.fade-seq-2 { animation-delay: 0.4s; }
+.fade-seq-3 { animation-delay: 0.6s; }
+.fade-seq-4 { animation-delay: 0.8s; }
+.fade-seq-5 { animation-delay: 1s; }
+.fade-seq-6 { animation-delay: 1.2s; }
+.fade-seq-7 { animation-delay: 1.4s; }
+
 @keyframes fadeUp {
     from {
         opacity: 0;
@@ -783,6 +857,51 @@ footer {
         transform: translateY(0);
     }
 }
+
+/* page-specific sequence animations to avoid editing HTML */
+.services-page .services-grid .card {
+    opacity: 0;
+    animation: fadeInLeftCustom 0.8s ease forwards;
+}
+.services-page .services-grid .card:nth-child(1) { animation-delay: 0.2s; }
+.services-page .services-grid .card:nth-child(2) { animation-delay: 0.4s; }
+.services-page .services-grid .card:nth-child(3) { animation-delay: 0.6s; }
+
+.about-page .stats .stat-item {
+    opacity: 0;
+    animation: fadeInLeftCustom 0.8s ease forwards;
+}
+.about-page .stats .stat-item:nth-child(1) { animation-delay: 0.2s; }
+.about-page .stats .stat-item:nth-child(2) { animation-delay: 0.4s; }
+.about-page .stats .stat-item:nth-child(3) { animation-delay: 0.6s; }
+
+.about-page .values-grid .value-card {
+    opacity: 0;
+    animation: fadeInLeftCustom 0.8s ease forwards;
+}
+.about-page .values-grid .value-card:nth-child(1) { animation-delay: 0.8s; }
+.about-page .values-grid .value-card:nth-child(2) { animation-delay: 1s; }
+.about-page .values-grid .value-card:nth-child(3) { animation-delay: 1.2s; }
+
+.contact-page .contact-form {
+    opacity: 0;
+    animation: fadeInLeftCustom 0.8s ease forwards;
+    animation-delay: 0.2s;
+}
+
+.projects-page .gallery-grid .project-card {
+    opacity: 0;
+    animation: fadeInLeftCustom 0.8s ease forwards;
+}
+.projects-page .gallery-grid .project-card:nth-child(1) { animation-delay: 0.2s; }
+.projects-page .gallery-grid .project-card:nth-child(2) { animation-delay: 0.4s; }
+.projects-page .gallery-grid .project-card:nth-child(3) { animation-delay: 0.6s; }
+.projects-page .gallery-grid .project-card:nth-child(4) { animation-delay: 0.8s; }
+.projects-page .gallery-grid .project-card:nth-child(5) { animation-delay: 1s; }
+.projects-page .gallery-grid .project-card:nth-child(6) { animation-delay: 1.2s; }
+.projects-page .gallery-grid .project-card:nth-child(7) { animation-delay: 1.4s; }
+.projects-page .gallery-grid .project-card:nth-child(8) { animation-delay: 1.6s; }
+.projects-page .gallery-grid .project-card:nth-child(9) { animation-delay: 1.8s; }
 
 @keyframes fadeIn {
     from {
